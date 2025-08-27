@@ -11,7 +11,11 @@
       "Bash(curl -X PATCH http://localhost:3000/todos/1 -H \"Content-Type: application/json\" -d '{\"\"title\"\": \"\"食材の買い物をする\"\"}')",
       "Bash(curl -X GET http://localhost:3000/todos/999)",
       "Bash(curl -X DELETE http://localhost:3000/todos/1)",
-      "Bash(curl -X POST http://localhost:3000/todos -H \"Content-Type: application/json\" -d '{\"\"description\"\": \"\"タイトルなしのテスト\"\"}')"
+      "Bash(curl -X POST http://localhost:3000/todos -H \"Content-Type: application/json\" -d '{\"\"description\"\": \"\"タイトルなしのテスト\"\"}')",
+      "Bash(docker-compose up -d)",
+      "Bash(docker-compose ps)",
+      "Bash(curl -X POST http://localhost:3000/todos -H \"Content-Type: application/json\" -d '{\"\"title\"\": \"\"PostgreSQLでのテスト\"\", \"\"description\"\": \"\"TypeORMとPostgreSQLが正常に動作しています\"\"}')",
+      "Bash(curl -X POST http://localhost:3000/todos -H \"Content-Type: application/json\" -d '{\"\"title\"\": \"\"Docker化完了\"\", \"\"description\"\": \"\"データベースがDockerで動作中\"\"}')"
     ],
     "deny": [],
     "ask": []

@@ -1,18 +1,23 @@
-// Todoアイテムのデータ構造を定義するエンティティクラス
-export class Todo {
-  id: number;
-  title: string;
-  description: string;
-  completed: boolean;
-  createdAt: Date;
-  updatedAt: Date;
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 
-  constructor(id: number, title: string, description: string = '') {
-    this.id = id;
-    this.title = title;
-    this.description = description;
-    this.completed = false;
-    this.createdAt = new Date();
-    this.updatedAt = new Date();
-  }
+// TypeORM用のTodoエンティティクラス
+@Entity('todos')
+export class Todo {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column({ type: 'varchar', length: 255 })
+  title: string;
+
+  @Column({ type: 'text', nullable: true })
+  description: string;
+
+  @Column({ type: 'boolean', default: false })
+  completed: boolean;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
 }

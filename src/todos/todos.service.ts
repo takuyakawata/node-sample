@@ -1,22 +1,27 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { CreateTodoDto } from './dto/create-todo.dto';
 import { UpdateTodoDto } from './dto/update-todo.dto';
 import { Todo } from './entities/todo.entity';
 
 @Injectable()
 export class TodosService {
-  // インメモリデータベースとして配列を使用
-  private todos: Todo[] = [];
-  private idCounter = 1;
+  constructor(
+    @InjectRepository(Todo)
+    private readonly todoRepository: Repository<Todo>,
+  ) {}
 
   // 全てのTodoを取得
-  findAll(): Todo[] {
-    return this.todos;
+  async findAll(): Promise<Todo[]> {
+    return await this.todoRepository.find({
+      order: { createdAt: 'DESC' },
+    });
   }
 
   // IDでTodoを検索
-  findOne(id: number): Todo {
-    const todo = this.todos.find(todo => todo.id === id);
+  async findOne(id: number): Promise<Todo> {
+    const todo = await this.todoRepository.findOne({ where: { id } });
     if (!todo) {
       throw new NotFoundException(`ID ${id} のTodoが見つかりません`);
     }
@@ -24,19 +29,17 @@ export class TodosService {
   }
 
   // 新しいTodoを作成
-  create(createTodoDto: CreateTodoDto): Todo {
-    const newTodo = new Todo(
-      this.idCounter++,
-      createTodoDto.title,
-      createTodoDto.description
-    );
-    this.todos.push(newTodo);
-    return newTodo;
+  async create(createTodoDto: CreateTodoDto): Promise<Todo> {
+    const todo = this.todoRepository.create({
+      title: createTodoDto.title,
+      description: createTodoDto.description || '',
+    });
+    return await this.todoRepository.save(todo);
   }
 
   // 既存のTodoを更新
-  update(id: number, updateTodoDto: UpdateTodoDto): Todo {
-    const todo = this.findOne(id); // 存在チェック
+  async update(id: number, updateTodoDto: UpdateTodoDto): Promise<Todo> {
+    const todo = await this.findOne(id); // 存在チェック
     
     // 更新可能なフィールドを更新
     if (updateTodoDto.title !== undefined) {
@@ -49,16 +52,12 @@ export class TodosService {
       todo.completed = updateTodoDto.completed;
     }
     
-    todo.updatedAt = new Date();
-    return todo;
+    return await this.todoRepository.save(todo);
   }
 
   // Todoを削除
-  remove(id: number): void {
-    const todoIndex = this.todos.findIndex(todo => todo.id === id);
-    if (todoIndex === -1) {
-      throw new NotFoundException(`ID ${id} のTodoが見つかりません`);
-    }
-    this.todos.splice(todoIndex, 1);
+  async remove(id: number): Promise<void> {
+    const todo = await this.findOne(id); // 存在チェック
+    await this.todoRepository.remove(todo);
   }
 }
