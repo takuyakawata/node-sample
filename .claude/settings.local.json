@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm run start:dev)",
+      "Bash(curl -X GET http://localhost:3000/todos)",
+      "Bash(curl -X POST http://localhost:3000/todos -H \"Content-Type: application/json\" -d '{\"\"title\"\": \"\"買い物をする\"\", \"\"description\"\": \"\"牛乳とパンを買う\"\"}')",
+      "Bash(curl -X POST http://localhost:3000/todos -H \"Content-Type: application/json\" -d '{\"\"title\"\": \"\"プロジェクトの完了\"\", \"\"description\"\": \"\"NestJSアプリケーションを完成させる\"\"}')",
+      "Bash(curl -X GET http://localhost:3000/todos/1)",
+      "Bash(curl -X PATCH http://localhost:3000/todos/2 -H \"Content-Type: application/json\" -d '{\"\"completed\"\": true}')",
+      "Bash(curl -X PATCH http://localhost:3000/todos/1 -H \"Content-Type: application/json\" -d '{\"\"title\"\": \"\"食材の買い物をする\"\"}')",
+      "Bash(curl -X GET http://localhost:3000/todos/999)",
+      "Bash(curl -X DELETE http://localhost:3000/todos/1)",
+      "Bash(curl -X POST http://localhost:3000/todos -H \"Content-Type: application/json\" -d '{\"\"description\"\": \"\"タイトルなしのテスト\"\"}')"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
